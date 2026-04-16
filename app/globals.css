@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --border: #C9C9C9;
+  --primary: #5D5FEF;
+}
+
+body {
+  background: var(--background);
+}
+
+button{
+  cursor: pointer !important;
+}
+
+
+/* Tiny MCE Editor */
+.tox-tinymce {
+  border: 1px solid rgb(214, 214, 214) !important;
+}
+
+.tox-statusbar {
+    display: none !important;
+}
+
+.tox .tox-edit-area::before {
+  border: none!important;
+}
+
+
+
+.job-details h1 {
+  font-size: clamp(32px, 2vw, 40px);
+  font-weight: 600;
+}
+
+.job-details h2 {
+  font-size: clamp(28px, 2vw, 34px);
+  font-weight: 600;
+}
+
+.job-details h3 {
+  font-size: clamp(24px, 2vw, 28px);
+  font-weight: 600;
+}
+
+.job-details h4 {
+  font-size: clamp(18px, 2vw, 22px);
+  color: var(--secondary);
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
