@@ -2,17 +2,30 @@
 import { RecoilRoot } from "recoil";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import Sidebar from "@/components/global/Sidebar";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Fragment } from "react/jsx-runtime";
 import { AlertModal } from "@/components/global/alertModal";
 import TopBar from "@/components/global/TopBar";
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
+
 
 
 
 export default function RecoilProvider({ children }: { children: React.ReactNode }) {
     const queryClient = new QueryClient()
     const pathname = usePathname()
+    const router = useRouter();
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+
+        if (token && pathname !== "/overview") {
+            router.replace("/overview");
+        }
+
+        if (!token && pathname !== "/") {
+            router.replace("/");
+        }
+    }, []);
 
     return (
         <Suspense>
