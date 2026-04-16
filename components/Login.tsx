@@ -8,8 +8,10 @@ import { useRecoilState } from "recoil";
 import { alertAtom } from "@/recoil/atom";
 import { useMutation } from "@tanstack/react-query";
 import { authService } from "@/services/auth.service";
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useEffect, useState } from "react";
 import Spinner from "./spinner/spinner";
+import { Icon } from "@iconify/react";
+
 
 export default function LoginForm() {
   const [form, setForm] = useState({
@@ -17,7 +19,7 @@ export default function LoginForm() {
     password: '',
   })
   const [alertModal, setAlertModal] = useRecoilState(alertAtom);
-
+  const [showPassword, setShowPassword] = useState(false);
   const loginMutation = useMutation({
     mutationFn: async () => {
       const fd = new FormData();
@@ -53,6 +55,8 @@ export default function LoginForm() {
   }
 
 
+
+
   return (
     <div className="w-full mx-auto max-w-175 h-screen flex flex-col justify-center relative">
       {/* Logo */}
@@ -85,12 +89,24 @@ export default function LoginForm() {
         />
         {/* Password  */}
         <div>
-          <Input
-            type="password"
-            name="password"
-            placeholder="Password"
-            onChange={handleChange}
-          />
+          <div className="relative w-full flex items-center">
+            <Input
+              type={showPassword ? 'text' : 'password'}
+              name="password"
+              placeholder="Password"
+              onChange={handleChange}
+            />
+            {showPassword &&
+              <span onClick={() => setShowPassword(!showPassword)} className="absolute right-4 cursor-pointer">
+                <Icon icon="simple-line-icons:eye" width="16" height="16" color="gray" />
+              </span>
+            }
+            {!showPassword &&
+              <span className="absolute right-4 cursor-pointer" onClick={() => setShowPassword(!showPassword)}>
+                <Icon icon="tabler:eye-off" width="16" height="16" color="gray" />
+              </span>
+            }
+          </div>
           <div className="text-right mt-1">
             <span className="text-sm text-gray-500 underline cursor-pointer">
               Forget your password

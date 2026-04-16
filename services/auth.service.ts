@@ -10,4 +10,8 @@ export const authService = {
         const response = await axiosClient.post(`/auth?reqType=login`, fd);
         return response.data;
     },
+    validateGoogleUser: async (accessToken: string) => {
+        const response = await axiosClient.post(`/auth?reqType=google`, { accessToken });
+        return response.data;
+    }
 };

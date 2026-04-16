@@ -4,13 +4,13 @@ import { userAuth } from '@/utils/authMiddleware';
 import JobPost from '@/db/postJob';
 
 
-export async function handleGET(req: Request) {
+export async function handleGET(req: Request, userId: string) {
     await connectMongoDB();
     const { searchParams } = new URL(req.url);
     const reqType = searchParams.get('reqType');
 
     if (reqType === 'all') {
-        const jobs = await JobPost.find();
+        const jobs = await JobPost.find({ employer: userId });
         return NextResponse.json({ jobs });
     }
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import RecoilProvider from "@/recoil/recoilProvider";
+import Script from "next/script";
 
 
 const inter = Inter({
@@ -25,6 +26,12 @@ export default function RootLayout({
       lang="en"
       className={`${inter.className} h-full antialiased`}
     >
+      <head>
+        <Script
+          src="https://accounts.google.com/gsi/client"
+          strategy="afterInteractive"
+        />
+      </head>
       <body className="min-h-full flex flex-col">
         <RecoilProvider>
           {children}

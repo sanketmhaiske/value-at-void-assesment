@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useRecoilState } from "recoil";
 import { alertAtom } from "@/recoil/atom";
 import Spinner from "@/components/spinner/spinner";
+import { Icon } from "@iconify/react";
 
 
 export default function SignupForm() {
@@ -20,6 +21,7 @@ export default function SignupForm() {
   })
   const [confirmPassword, setConfirmPassword] = useState('');
   const [alertModal, setAlertModal] = useRecoilState(alertAtom);
+  const [showPassword, setShowPassword] = useState(false);
 
   const signupMutation = useMutation({
     mutationFn: async () => {
@@ -101,12 +103,24 @@ export default function SignupForm() {
           placeholder="Email"
           onChange={handleChange}
         />
-        <Input
-          name="password"
-          type="password"
-          placeholder="Password"
-          onChange={handleChange}
-        />
+        <div className="relative w-full flex items-center">
+          <Input
+            name="password"
+            type={showPassword ? 'text' : 'password'}
+            placeholder="Password"
+            onChange={handleChange}
+          />
+          {showPassword &&
+            <span onClick={() => setShowPassword(!showPassword)} className="absolute right-4 cursor-pointer">
+              <Icon icon="simple-line-icons:eye" width="16" height="16" color="gray"/>
+            </span>
+          }
+          {!showPassword &&
+            <span className="absolute right-4 cursor-pointer" onClick={() => setShowPassword(!showPassword)}>
+              <Icon icon="tabler:eye-off" width="16" height="16" color="gray"/>
+            </span>
+          }
+        </div>
         <Input
           type="password"
           placeholder="Confirm Password"
